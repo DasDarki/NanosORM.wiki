@@ -18,10 +18,11 @@ exports the global `NanosORM`.
 
 ### Nebra packages
 
-A Nebra package also needs NanosORM as dependency, which brings the types and the annotations like `@Entity`:
+A Nebra package also needs NanosORM as dependency, which brings the types and the annotations like `@Entity`. It is published in the
+Nebra package registry:
 
 ```bash
-nebra add github:DasDarki/NanosORM
+nebra add @dasdarki/nanos-orm
 ```
 
 Imports from `"nanos-orm"` are compiled to the global `NanosORM` exported by the package on the server, so nothing of the ORM is

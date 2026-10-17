@@ -47,8 +47,24 @@ export class BanModel
 end
 ```
 
-`Model` uses `onPrePersist` and `onPreUpdate` for its timestamps. Nebra cannot call an overridden parent method, so in classes extending
-`Model` use a listener for these two events instead of overriding them. In Lua the parent method can be called directly:
+`Model` uses `onPrePersist` and `onPreUpdate` for its timestamps, so call the parent method when you override them in a class extending
+`Model`:
+
+**Nebra**
+
+```nebra
+@Entity
+export class PlayerModel extends Model
+  @Column(length = 32)
+  name: string = ""
+
+  override function onPrePersist(): void
+    super:onPrePersist()
+    local trimmed = string.gsub(self.name, "^%s+", "")
+    self.name = trimmed
+  end
+end
+```
 
 **Lua**
 
